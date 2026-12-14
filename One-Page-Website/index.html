@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>One Page Website</title>
+<style>
+body {
+    text-align: center;
+    font-family: Arial;
+    background: #eeeeee;
+}
+.gallery img {
+    width: 220px;
+    cursor: pointer;
+    margin: 10px;
+}
+#lightbox {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.9);
+    align-items: center;
+    justify-content: center;
+}
+#lightbox img {
+    max-width: 90%;
+    max-height: 85vh;
+}
+.close {
+    position: absolute;
+    top: 20px;
+    right: 30px;
+    color: white;
+    font-size: 40px;
+    cursor: pointer;
+}
+</style>
+</head>
+<body>
+
+<h1>Welcome to My Website</h1>
+<p>My Photo Gallery</p>
+
+<div class="gallery">
+    <img src="https://picsum.photos/id/10/600/400"
+    alt="Nature" onclick="openImage(this)">
+    <img src="https://picsum.photos/id/29/600/400"
+    alt="Mountain" onclick="openImage(this)">
+    <img src="https://picsum.photos/id/15/600/400"
+    alt="Waterfall" onclick="openImage(this)">
+</div>
+
+<div id="lightbox" onclick="closeImage()">
+    <span class="close">&times;</span>
+    <img id="largeImage" alt="Enlarged photo">
+</div>
+
+<script>
+function openImage(image) {
+    document.getElementById("largeImage").src = image.src;
+    document.getElementById("lightbox").style.display = "flex";
+}
+
+function closeImage() {
+    document.getElementById("lightbox").style.display = "none";
+}
+</script>
+
+</body>
+</html>
